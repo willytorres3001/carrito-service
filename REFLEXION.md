@@ -1,0 +1,9 @@
+# Reflexión sobre el uso de TDD en el Desarrollo de Software
+
+### ¿Qué hubiera pasado si hubieras escrito el código de CartService completo antes de las pruebas?
+De haber desarrollado la lógica completa del carrito de forma anticipada, se habría incurrido en la metodología tradicional de desarrollo conocida como "Code-First" (Código Primero). Al operar bajo este esquema, se eleva drásticamente el riesgo de generar código sobre-diseñado o con un alto nivel de acoplamiento interno, añadiendo fragmentos y flujos redundantes que las especificaciones originales del negocio no requerían. Además, diagnosticar errores lógicos en secuencias de validaciones (como asegurar el orden correcto en el lanzamiento de excepciones para objetos nulos o parámetros inválidos) se volvería un proceso de depuración manual sumamente tedioso, costoso y poco escalable.
+
+### ¿Qué habrías perdido?
+1. Garantía del Comportamiento del Test (Fase Red): Se pierde la total certidumbre técnica de ver fallar la prueba unitaria por los motivos correctos antes de codificar la solución de producción. Esto elimina el riesgo latente de construir pruebas que den falsos positivos en el control de calidad.
+2. Confianza al Refactorizar: Sin una red de seguridad automatizada paso a paso, realizar mejoras estructurales y estéticas esenciales en el código de producción (como la remoción de "números mágicos" para transformarlos en constantes de negocio estáticas) genera temor en el desarrollador ante la posibilidad de introducir bugs regresivos de forma inadvertida.
+3. Diseño de Interfaz Centrado en el Consumidor: Escribir los tests al inicio obliga al ingeniero de software a tomar la posición del "usuario" o cliente que consumirá el componente. Al perder esto, las firmas de los métodos tienden a ser más complejas de lo necesario en lugar de mantenerse simples, limpias y acopladas estrictamente a las necesidades reales del negocio.
